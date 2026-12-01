@@ -29,14 +29,20 @@ node build.mjs     # builds ./dist
 node serve.mjs     # preview at http://localhost:4321
 ```
 
-## Deploy (Cloudflare Pages — same host as dirghayuastro.pages.dev)
+## Deploy (GitHub Pages)
 
-1. Push this folder to a GitHub repository.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → connect the repo.
-3. Build command: `node build.mjs` · Build output directory: `dist`.
-4. Custom domains → add `himalbaskota.com.np` (and `www.` with a redirect). Keep your existing DNS unless you deliberately move it.
+Every push to `main` builds and publishes the site with `.github/workflows/deploy.yml`.
 
-Alternatively run `node build.mjs` locally and drag the `dist` folder into Cloudflare Pages → "Upload assets".
+One-time setup:
+1. Repository → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Same page → Custom domain → `himalbaskota.com.np` → Save, then tick **Enforce HTTPS** once it's available.
+3. At your domain's DNS provider, point the domain at GitHub Pages:
+   - `A` records for `himalbaskota.com.np` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` record for `www` → `himalbaskota.github.io`
+
+Until the custom domain is set, the site is served at `https://himalbaskota.github.io/himalbaskota-website/`;
+the workflow passes that sub-folder to the build as `BASE_PATH`, so links still work.
+(`src/static/_headers` is only used by hosts such as Cloudflare/Netlify; GitHub Pages ignores it.)
 
 ## What's included
 

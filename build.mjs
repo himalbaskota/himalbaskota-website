@@ -634,12 +634,16 @@ pages["/404.html"] = page({
 });
 
 // ── Write ────────────────────────────────────────────────────────────────────
+// BASE_PATH lets the site run from a sub-folder (e.g. username.github.io/repo/) before the
+// custom domain is connected. Empty when served from a domain root.
+const base = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+const rebase = (html) => (base ? html.replace(/((?:href|src|action)=")\/(?!\/)/g, `$1${base}/`) : html);
 rmSync(out, { recursive: true, force: true });
 cpSync(join(root, "src", "static"), out, { recursive: true });
 for (const [p, html] of Object.entries(pages)) {
   const file = p.endsWith(".html") ? join(out, p) : join(out, p, "index.html");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  writeFileSync(file, rebase(html));
 }
 const urls = Object.keys(pages).filter((p) => !p.endsWith(".html") && p !== "/cv/");
 writeFileSync(
