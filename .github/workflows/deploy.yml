@@ -22,12 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - id: pages
-        uses: actions/configure-pages@v5
-      # base_path is empty once a custom domain is set, "/<repo>" before that.
+      - uses: actions/configure-pages@v5
+      # Served from the custom domain root (himalbaskota.com.np), so no BASE_PATH.
       - run: node build.mjs
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

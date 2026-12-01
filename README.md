@@ -40,8 +40,7 @@ One-time setup:
    - `A` records for `himalbaskota.com.np` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` record for `www` → `himalbaskota.github.io`
 
-Until the custom domain is set, the site is served at `https://himalbaskota.github.io/himalbaskota-website/`;
-the workflow passes that sub-folder to the build as `BASE_PATH`, so links still work.
+The workflow builds for the domain root. To preview at the github.io sub-folder instead, set `BASE_PATH: /himalbaskota-website` on the build step.
 (`src/static/_headers` is only used by hosts such as Cloudflare/Netlify; GitHub Pages ignores it.)
 
 ## What's included
