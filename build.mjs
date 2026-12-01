@@ -229,7 +229,7 @@ const timeline = (items, full = false) => `
     <div class="tl__when"><span class="mono">${esc(e.period)}</span>${e.current ? '<span class="pill">Current</span>' : ""}</div>
     <div class="tl__what">
       <h3>${esc(e.title)}</h3>
-      <p class="tl__org">${esc(e.org)}</p>
+      <p class="tl__org">${esc(e.org)}${e.place ? `<span class="tl__place">${icon.pin}${esc(e.place)}</span>` : ""}</p>
       <p>${esc(e.summary)}</p>
       ${full ? `<ul class="ticks">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><ul class="tags">${e.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
     </div>
@@ -237,6 +237,10 @@ const timeline = (items, full = false) => `
     )
     .join("")}
 </ol>`;
+
+const facts = () => `<dl class="facts">${C.facts.map((f, i) => `<div class="facts__item reveal" style="--d:${i * 70}ms"><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>`;
+
+const credList = (items) => `<ol class="creds">${items.map((e, i) => `<li class="creds__item spot reveal" style="--d:${(i % 3) * 70}ms"><span class="mono">${esc(e.period || e.year)}</span><h3>${esc(e.title)}</h3><p>${esc(e.org)}${e.place ? ` · ${esc(e.place)}` : ""}</p></li>`).join("")}</ol>`;
 
 const ctaPanel = () => `
 <section class="section">
@@ -274,7 +278,9 @@ const personLd = {
       image: site.domain + site.portrait,
       sameAs: site.social.map((s) => s.url),
       ...(site.showLocation ? { address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" } } : {}),
-      knowsAbout: ["SQL", "Data reconciliation", "Revenue assurance", "Reporting automation", "Python", "Analytics"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "National College of Computer Studies (Tribhuvan University)" },
+      worksFor: { "@type": "Organization", name: "Ncell Pvt. Ltd." },
+      knowsAbout: ["Cloudera Impala", "Hive", "Fraud management", "SQL", "Data reconciliation", "Revenue assurance", "Reporting automation", "Python", "Analytics"],
     },
     { "@type": "WebSite", name: site.name, url: site.domain },
   ],
@@ -336,6 +342,10 @@ pages["/"] = page({
   </div>
 </section>
 
+<section class="section section--facts" aria-label="At a glance">
+  <div class="wrap">${facts()}</div>
+</section>
+
 <section class="section" id="work">
   <div class="wrap">
     ${sectionHead("Selected work", "Case studies in reliable data", `<a class="link-arrow" href="/projects/">All projects ${icon.arrow}</a>`)}
@@ -382,9 +392,9 @@ pages["/"] = page({
 <section class="section">
   <div class="wrap split">
     <div class="split__side">
-      ${sectionHead("Experience", "Where I’ve been building", `<a class="link-arrow" href="/experience/">Full experience ${icon.arrow}</a>`)}
+      ${sectionHead("Experience", "A career forged in data", `<a class="link-arrow" href="/experience/">Full experience ${icon.arrow}</a>`)}
     </div>
-    <div class="split__main">${timeline(C.experience)}</div>
+    <div class="split__main">${timeline(C.experience.slice(0, 3))}</div>
   </div>
 </section>
 
@@ -415,7 +425,7 @@ pages["/about/"] = page({
   description: `About ${site.name} — a database and data operations professional working in telecom revenue assurance, reconciliation and automation.`,
   ld: personLd,
   body: `
-${pageHero("About", "Making business data reliable, useful and easier to work with.", "")}
+${pageHero("About", "Turning sprawling enterprise data into intelligence you can trust.", "")}
 <section class="section section--flush">
   <div class="wrap about">
     <figure class="about__photo reveal">
@@ -451,9 +461,22 @@ pages["/experience/"] = page({
   title: "Experience",
   description: `Experience of ${site.name} across database querying, revenue assurance, fraud management and reporting automation.`,
   body: `
-${pageHero("Experience", "Roles, responsibilities and the path so far.", "A reverse-chronological view—from analytics and reporting into database and revenue assurance work in telecommunications.")}
+${pageHero("Experience", "A career forged in code, refined in data.", "From crafting React interfaces and .NET solutions to safeguarding revenue assurance at Nepal’s leading telecom operator—every role has sharpened the precision I bring to enterprise data.")}
 <section class="section section--flush">
   <div class="wrap narrow">${timeline(C.experience, true)}</div>
+</section>
+<section class="section section--tint">
+  <div class="wrap">
+    ${sectionHead("Education", "Academic foundation")}
+    ${credList(C.education)}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    ${sectionHead("Training & certifications", "Continuous learning, on record")}
+    ${credList(C.certifications)}
+    <div class="langs reveal"><h3 class="mono">Languages</h3><ul class="chips">${C.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>
+  </div>
 </section>
 ${ctaPanel()}`,
 });
@@ -536,11 +559,11 @@ pages["/skills/"] = page({
   title: "Skills",
   description: `Technical and professional skills of ${site.name}: SQL, reconciliation, Python automation, PySpark and telecom domain knowledge.`,
   body: `
-${pageHero("Skills", "Capabilities, grouped honestly.", "Tools and practices I use in real work or have applied in completed projects.")}
+${pageHero("Skills", "A toolkit built for precision.", "From big-data SQL engines to test automation and analytics—the technologies I wield in real work and completed projects.")}
 <section class="section section--flush">
   <div class="wrap">
     <div class="sk">
-      ${C.skills.map((g, i) => `<article class="sk__group spot reveal" style="--d:${(i % 3) * 70}ms"><h2>${esc(g.group)}</h2><ul class="tags tags--lg">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}
+      ${C.skills.map((g, i) => `<article class="sk__group spot reveal" style="--d:${(i % 3) * 70}ms"><h2>${esc(g.group)}</h2>${g.level ? `<p class="sk__lvl mono${g.level === "Expert" ? " is-expert" : ""}">${esc(g.level)}</p>` : ""}<ul class="tags tags--lg">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}
     </div>
   </div>
 </section>
@@ -584,6 +607,7 @@ ${pageHero("Contact", "Let’s start a conversation.", "Questions about a role, 
     <aside class="contact__side reveal" style="--d:100ms">
       <h2 class="h3">Direct</h2>
       <a class="clink" href="mailto:${site.email}">${icon.mail}<span><small>Email</small>${site.email}</span></a>
+      ${site.showPhone ? `<a class="clink" href="tel:${site.phone.replace(/s/g, "")}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 5 1.5v3A2.5 2.5 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5 2.5 2.5 0 0 1 6.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><small>Phone</small>${esc(site.phone)}</span></a>` : ""}
       ${site.social.map((s) => `<a class="clink" href="${s.url}" target="_blank" rel="noopener me">${icon[s.label] || icon.ne}<span><small>${s.label}</small>${s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span></a>`).join("")}
       ${site.showLocation ? `<p class="contact__loc">${icon.pin}${esc(site.location)} · Nepal Time (UTC+5:45)</p>` : ""}
     </aside>
@@ -603,16 +627,21 @@ pages["/cv/"] = page({
     <div class="cv">
       <header class="cv__head">
         <div><h1>${esc(site.name)}</h1><p>${esc(site.positioning)}</p></div>
-        <p class="cv__contact mono">${site.email}<br>${site.social.map((s) => s.url.replace(/^https?:\/\/(www\.)?/, "")).join("<br>")}${site.showLocation ? `<br>${esc(site.location)}` : ""}</p>
+        <p class="cv__contact mono">${site.email}<br>${site.showPhone ? esc(site.phone) + "<br>" : ""}${site.social.map((s) => s.url.replace(/^https?:\/\/(www\.)?/, "")).join("<br>")}${site.showLocation ? `<br>${esc(site.location)}` : ""}</p>
       </header>
       <section><h2>Profile</h2><p>${esc(C.about.intro)}</p></section>
       <section><h2>Experience</h2>
-        ${C.experience.map((e) => `<div class="cv__item"><div class="cv__row"><h3>${esc(e.title)}</h3><span class="mono">${esc(e.period)}</span></div><p class="cv__org">${esc(e.org)}</p><ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+        ${C.experience.map((e) => `<div class="cv__item"><div class="cv__row"><h3>${esc(e.title)}</h3><span class="mono">${esc(e.period)}</span></div><p class="cv__org">${esc(e.org)}${e.place ? " · " + esc(e.place) : ""}</p><ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
       </section>
       <section><h2>Selected projects</h2>
         ${C.projects.map((p) => `<div class="cv__item"><div class="cv__row"><h3>${esc(p.title)}</h3><span class="mono">${esc(p.tools.join(" · "))}</span></div><p>${esc(p.outcome)}</p></div>`).join("")}
       </section>
-      <section><h2>Skills</h2>${C.skills.map((g) => `<p><strong>${esc(g.group)}:</strong> ${esc(g.items.join(", "))}</p>`).join("")}</section>
+      <section><h2>Education</h2>
+        ${C.education.map((e) => `<div class="cv__item"><div class="cv__row"><h3>${esc(e.title)}</h3><span class="mono">${esc(e.period)}</span></div><p class="cv__org">${esc(e.org)} · ${esc(e.place)}</p></div>`).join("")}
+      </section>
+      <section><h2>Skills</h2>${C.skills.map((g) => `<p><strong>${esc(g.group)}</strong>${g.level ? ` (${esc(g.level)})` : ""}: ${esc(g.items.join(", "))}</p>`).join("")}</section>
+      <section><h2>Training &amp; certifications</h2><ul>${C.certifications.map((c) => `<li>${esc(c.title)} — ${esc(c.org)}, ${esc(c.year)}</li>`).join("")}</ul></section>
+      <section><h2>Languages</h2><p>${esc(C.languages.join(" · "))}</p></section>
     </div>
   </div>
 </section>`,

@@ -11,10 +11,14 @@ export const site = {
   domain: "https://himalbaskota.com.np",
   title: "Himal Baskota | Database Specialist · Data & Automation",
   description:
-    "Portfolio of Himal Baskota, a database and data operations professional focused on SQL, data reconciliation, analytics and workflow automation.",
-  location: "Kathmandu, Nepal",
-  showLocation: true, // ⚠ CONFIRM — set to false to hide the location everywhere
+    "Himal Baskota — Database Specialist crafting high-integrity data reconciliation, revenue assurance analytics and intelligent automation across enterprise telecom data.",
+  location: "Kirtipur, Kathmandu, Nepal",
+  showLocation: true,
   email: "himalbaskota@gmail.com",
+  // Phone is kept off the public site by default (it attracts spam calls once published).
+  // Set showPhone to true to show it on the Contact and CV pages.
+  phone: "+977 9860673699",
+  showPhone: false,
   // Contact form: paste a Formspree / Web3Forms / Basin endpoint here.
   // Left empty, the form opens the visitor's email app with the message pre-filled.
   formEndpoint: "",
@@ -30,118 +34,212 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "Database Specialist · Data & Automation",
-  headline: ["Turning complex data", "into ", "clear, reliable", " decisions."],
+  eyebrow: "Database Specialist · Data, Analytics & Automation",
+  headline: ["Engineering complex data", "into ", "clear, trusted", " decisions."],
   lede:
-    "I work across databases, data validation, reconciliation and automation—building dependable workflows that make information easier to trust and act on.",
+    "I architect high-integrity data workflows across enterprise telecom systems—orchestrating reconciliation, fortifying revenue assurance and automating the repetitive, so every figure that reaches a decision-maker is precise, traceable and beyond doubt.",
 };
 
+// Honest, verifiable facts only — no invented metrics.
+export const facts = [
+  { v: "2022", k: "Building in technology since" },
+  { v: "5", k: "Roles across development, QA & data" },
+  { v: "BIM", k: "Tribhuvan University graduate" },
+  { v: "Hive · Impala", k: "Big-data SQL at enterprise scale" },
+];
+
 export const capabilities = [
-  "SQL & Databases",
+  "SQL · Impala · Hive",
   "Data Reconciliation",
+  "Revenue Assurance",
+  "Fraud Management",
   "Reporting Automation",
-  "Analytics",
-  "Telecom Operations",
+  "Predictive Analytics",
+  "Selenium Test Automation",
+  "Python · Java · .NET",
 ];
 
 export const services = [
   {
-    title: "Database & SQL",
+    title: "Database Engineering & SQL",
     lines: [
-      "Writing and tuning queries that pull the right records from large operational databases.",
-      "Parameterised, reusable query patterns instead of one-off scripts.",
-      "Careful handling of access, credentials and sensitive fields.",
+      "Precision-crafted queries across Cloudera Impala, Hive, MySQL and PostgreSQL at enterprise scale.",
+      "Parameterised, reusable query architecture in place of fragile one-off scripts.",
+      "Disciplined stewardship of access, credentials and sensitive fields.",
     ],
   },
   {
-    title: "Data Quality & Reconciliation",
+    title: "Reconciliation & Revenue Assurance",
     lines: [
-      "Comparing usage across network, mediation and billing sources to surface gaps.",
-      "Clear variance rules, thresholds and exception lists that others can review.",
-      "Checks that make a number defensible before it reaches a report.",
+      "Multi-source reconciliation across network, mediation and billing to expose hidden revenue leakage.",
+      "Explicit variance rules, tolerances and exception registers built for audit and review.",
+      "Validation that makes every number defensible before it reaches a report.",
     ],
   },
   {
-    title: "Reporting & Workflow Automation",
+    title: "Fraud Intelligence & Analytics",
     lines: [
-      "Turning repeated manual steps into Python and Excel workflows that run the same way every time.",
-      "Structured output workbooks with summaries, detail sheets and exceptions.",
-      "Small internal tools that let colleagues run approved queries safely.",
+      "Proactive monitoring and analytics that surface and contain fraudulent activity early.",
+      "Predictive techniques that forecast trends and sharpen strategic planning.",
+      "Visual narratives that turn raw records into confident, decision-ready insight.",
     ],
   },
   {
-    title: "Analytics & Visualisation",
+    title: "Intelligent Automation",
     lines: [
-      "Exploring behaviour and trends with Python, PySpark and dashboards.",
-      "Pairing every chart with a short, plain-language insight.",
-      "Choosing the simplest view that answers the actual question.",
+      "Transforming repetitive validation and reporting into self-running Python, Power Query and Excel workflows.",
+      "Selenium-powered test automation engineered in Java and Maven.",
+      "Elegant internal tools that let colleagues run approved queries safely.",
     ],
   },
 ];
 
 export const principles = [
-  { title: "Accuracy before automation", text: "A fast process that produces the wrong number is worse than a slow one. Validation logic is designed first; automation follows." },
-  { title: "Repeatable by design", text: "Every workflow should run the same way next month, for someone else, with the same inputs giving the same outputs." },
-  { title: "Explainable outputs", text: "Each figure should trace back to its source and rule. Exceptions are listed, not hidden inside a total." },
-  { title: "Practical business impact", text: "The goal is a decision someone can make with confidence—not a more complicated pipeline." },
+  { title: "Accuracy before automation", text: "A fast process that produces the wrong number is worse than a slow one. The validation logic is perfected first; automation follows." },
+  { title: "Repeatable by design", text: "Every workflow is engineered to run identically next month, for anyone, with the same inputs yielding the same outputs." },
+  { title: "Explainable outputs", text: "Each figure traces cleanly back to its source and rule. Exceptions are surfaced and named—never buried inside a total." },
+  { title: "Decisive business impact", text: "The goal is a decision made with complete confidence—not a more complicated pipeline." },
 ];
 
-// Experience — reverse chronological. ⚠ CONFIRM titles, employer and dates against your CV.
+// Experience — reverse chronological.
 export const experience = [
   {
-    title: "Database Specialist — Revenue Assurance & Fraud Management",
-    org: "Telecommunications operator, Nepal", // ⚠ CONFIRM — name the employer only with permission
-    period: "Current role", // ⚠ CONFIRM — e.g. "2023 — Present"
+    title: "Database Specialist",
+    org: "Ncell Pvt. Ltd. · via GForce System & Technologies",
+    place: "Kathmandu",
+    period: "Sep 2024 — Present",
     current: true,
     summary:
-      "Database querying, data validation and reconciliation for revenue assurance and fraud management, with a focus on automating recurring checks and reports.",
+      "Safeguarding the integrity of enterprise telecom data at the heart of revenue assurance and fraud management—reconciling high-volume datasets, hunting down revenue leakage and automating the controls that keep every figure trustworthy.",
     points: [
-      "Query and validate usage and billing data across operational databases.",
-      "Build reconciliation workflows comparing network/core usage with billing aggregates.",
-      "Automate recurring reports and exception lists using SQL, Python and Excel.",
-      "Support fraud-management analysis with reliable, well-documented data extracts.",
+      "Orchestrate end-to-end data reconciliation that guarantees consistency and accuracy across multiple datasets and systems.",
+      "Detect and contain fraudulent activity through proactive monitoring and purpose-built analytics.",
+      "Fortify revenue assurance by uncovering and resolving revenue-leakage issues at their source.",
+      "Architect advanced SQL for extraction, validation and analysis that powers reconciliation and fraud detection.",
+      "Automate repetitive validation and reporting workflows, elevating operational efficiency.",
+      "Partner across teams to deliver accurate reporting and uncompromising compliance with organisational standards.",
     ],
-    tags: ["SQL", "Python", "Excel automation", "ODBC", "RAFM"],
+    tags: ["SQL", "Impala", "Hive", "Python", "Excel automation", "Revenue assurance", "Fraud management"],
   },
   {
-    title: "Analytics Trainee / Data Analyst", // ⚠ CONFIRM exact title
-    org: "Telecommunications operator, Nepal", // ⚠ CONFIRM
-    period: "Earlier role", // ⚠ CONFIRM dates
+    title: "Data Analyst",
+    org: "Ncell Pvt. Ltd. · via GForce System & Technologies",
+    place: "Kathmandu",
+    period: "Nov 2023 — Dec 2023",
     current: false,
     summary:
-      "Analytics and reporting work that built the foundation for later database and RAFM responsibilities.",
+      "Transformed complex operational data into decisive business intelligence through rigorous analysis, refined databases and compelling visual storytelling.",
     points: [
-      "Prepared recurring operational reports and data extracts.",
-      "Learned the telecom data landscape across network, mediation and billing.",
+      "Delivered comprehensive analysis and reporting that drove actionable business insight.",
+      "Managed and optimised complex databases, preserving uncompromising data integrity.",
+      "Designed data visualisations that empowered informed decision-making across teams.",
+      "Applied predictive analytics to forecast trends and inform strategic planning.",
+      "Crafted efficient SQL to extract, shape and analyse data with precision.",
     ],
-    tags: ["SQL", "Excel", "Reporting"],
+    tags: ["SQL", "Data visualisation", "Predictive analytics", "Database management"],
+  },
+  {
+    title: "IT Business Partnership Trainee",
+    org: "Ncell Pvt. Ltd.",
+    place: "Kathmandu",
+    period: "May 2023 — Oct 2023",
+    current: false,
+    summary:
+      "Bridged business and technology inside Nepal’s leading telecom operator—modelling processes, engineering test automation and refining internal software.",
+    points: [
+      "Modelled business processes (BPM) to bring clarity and structure to operational workflows.",
+      "Engineered a test automation project with Selenium (Java), Java Swing and Maven.",
+      "Diagnosed and resolved issues across internal software platforms.",
+      "Collaborated with cross-functional teams to shape more intuitive, user-friendly software and updates.",
+    ],
+    tags: ["Selenium", "Java", "Maven", "Java Swing", "BPM"],
+  },
+  {
+    title: ".NET Developer",
+    org: "Percoid IT Solutions",
+    place: "Lalitpur",
+    period: "Aug 2022 — Oct 2022",
+    current: false,
+    summary:
+      "Built and delivered .NET solutions tailored to evolving organisational requirements.",
+    points: [
+      "Developed application features on the .NET Framework to meet business requirements.",
+    ],
+    tags: [".NET Framework", "C#"],
+  },
+  {
+    title: "Frontend Developer · React JS Intern",
+    org: "Treeleaf Technologies Pvt. Ltd.",
+    place: "Lalitpur",
+    period: "Apr 2022 — Jun 2022",
+    current: false,
+    summary:
+      "Launched my professional journey crafting responsive, component-driven interfaces in React.",
+    points: [
+      "Built frontend features in React JS under the guidance of senior mentors.",
+      "Delivered every assigned task to completion.",
+    ],
+    tags: ["React JS", "JavaScript", "HTML", "CSS"],
   },
 ];
 
+export const education = [
+  {
+    title: "Bachelor of Information Management (BIM)",
+    org: "National College of Computer Studies (NCCS) · Tribhuvan University",
+    place: "Kathmandu",
+    period: "2017 — 2022",
+  },
+  {
+    title: "Higher Secondary Education (NEB)",
+    org: "National College of Computer Studies (NCCS)",
+    place: "Kathmandu",
+    period: "2015 — 2017",
+  },
+  {
+    title: "School Leaving Certificate (SLC)",
+    org: "Pushpasadan Boarding High School",
+    place: "Kathmandu",
+    period: "Graduated 2015",
+  },
+];
+
+export const certifications = [
+  { title: "SQL Intermediate Certification", org: "SoloLearn", year: "2023" },
+  { title: "Java Intermediate Certification", org: "SoloLearn", year: "2023" },
+  { title: "Workshop on JavaScript", org: "NCCS", year: "2021" },
+  { title: "Workshop on Python", org: "NCCS", year: "2020" },
+  { title: "Workshop on Laravel", org: "NCCS", year: "2019" },
+];
+
+export const languages = ["English", "Nepali", "Hindi"];
+
 export const skills = [
-  { group: "Databases & Querying", items: ["SQL", "Query optimisation", "ODBC connectivity", "Relational data modelling", "Data extraction"] },
-  { group: "Data Quality", items: ["Reconciliation", "Validation rules", "Variance analysis", "Exception handling", "Data lineage notes"] },
-  { group: "Automation & Engineering", items: ["Python", "pandas", "Excel automation", "PyInstaller", "Scheduled workflows"] },
-  { group: "Analytics & Big Data", items: ["PySpark", "Spark MLlib", "Exploratory analysis", "Tableau", "Dashboard design"] },
-  { group: "Domain", items: ["Telecom operations", "Revenue assurance", "Fraud management", "Usage & billing data"] },
-  { group: "Ways of working", items: ["Clear documentation", "Stakeholder reporting", "Confidential data handling", "Process improvement"] },
+  { group: "SQL & Databases", level: "Expert", items: ["Cloudera Impala", "Hive / HiveQL", "MySQL", "PostgreSQL", "Query optimisation", "Data extraction"] },
+  { group: "ETL & Data Quality", level: "Experienced", items: ["Data reconciliation", "Power Query", "Data cleaning", "Data transformation", "Validation rules", "Variance analysis"] },
+  { group: "Automation", level: "Experienced", items: ["Excel automation", "Report automation", "Selenium with Java", "Maven", "API testing"] },
+  { group: "Programming", level: "Experienced", items: ["Python", "Java", "C", "C++", "PHP", "C# / .NET Framework", "Django"] },
+  { group: "Frontend", level: "Experienced", items: ["HTML", "CSS", "JavaScript", "React JS"] },
+  { group: "Analytics", level: "Experienced", items: ["Data visualisation", "Predictive analytics", "PySpark", "Jupyter Notebook", "Exploratory analysis"] },
+  { group: "Tools & Version Control", level: "Experienced", items: ["Git", "GitHub", "Postman", "Visual Studio", "VS Code"] },
+  { group: "Domain", level: "Experienced", items: ["Telecom operations", "Revenue assurance", "Fraud management", "Usage & billing data", "Business process modelling"] },
 ];
 
 export const about = {
   intro:
-    "I’m a database and data operations professional focused on making business data more reliable, useful and easier to work with. My experience spans SQL-based analysis, reconciliation, reporting automation and operational data workflows in telecommunications.",
+    "I’m a Database Specialist who turns sprawling enterprise data into intelligence people can trust. From reconciling high-volume telecom datasets to engineering the automation behind them, I bring precision, discipline and a builder’s instinct to every figure I touch.",
   story: [
-    "Most of my work sits between systems that are supposed to agree with each other—network records, mediation outputs and billing aggregates. When they don’t, someone needs to find out why, explain it clearly and make sure the check can be repeated next time.",
-    "That is the kind of problem I enjoy: building the query, the validation rule and the small piece of automation that turns a tedious manual comparison into a workflow people can trust.",
-    "Alongside operational work I keep building my analytics skills—from PySpark and machine-learning experiments to dashboards that explain behaviour in plain language.",
+    "My journey began in software—crafting React interfaces at Treeleaf Technologies and building .NET solutions at Percoid IT Solutions. That engineering foundation still shapes how I approach data: as systems to be designed, tested and made reliable.",
+    "At Ncell, I moved from IT Business Partnership—modelling business processes and engineering Selenium test automation—into data analysis, and then into my current role as Database Specialist, where I safeguard revenue assurance and fraud management through reconciliation, advanced SQL and automation.",
+    "Most of my work lives between systems that are supposed to agree—network records, mediation outputs and billing aggregates. When they don’t, I find out why, explain it with clarity and make sure the check runs flawlessly next time.",
   ],
   approach: [
-    { k: "Understand the source", v: "Before writing a query, I learn where the data comes from, how it is produced and where it can go wrong." },
-    { k: "Define the rule", v: "Reconciliation starts with an explicit definition of what ‘matching’ means, including tolerances and known exceptions." },
-    { k: "Automate the repeatable", v: "Once a check is right, it is scripted so it runs identically every cycle and leaves an audit trail." },
-    { k: "Explain the result", v: "Outputs are structured so a reviewer can go from summary to detail to source without asking me." },
+    { k: "Understand the source", v: "Before a single query, I learn where the data originates, how it is produced and where it can go wrong." },
+    { k: "Define the rule", v: "Reconciliation begins with an explicit definition of what ‘matching’ means—tolerances and known exceptions included." },
+    { k: "Automate the repeatable", v: "Once a check is right, it is scripted to run identically every cycle, leaving a complete audit trail." },
+    { k: "Explain the result", v: "Outputs are structured so any reviewer can move from summary to detail to source—without needing to ask." },
   ],
-  interests: ["Data engineering", "Workflow automation", "Analytics & ML", "Clean reporting design", "Vedic astrology — I also run Dirghayu Astro"],
+  interests: ["Data engineering", "Intelligent automation", "Analytics & ML", "Elegant reporting design", "Vedic astrology — I also run Dirghayu Astro"],
 };
 
 // Projects — case studies. Never add internal names, schemas, customer data or unapproved metrics.
@@ -150,10 +248,10 @@ export const projects = [
     slug: "telecom-reconciliation",
     title: "Telecom Core vs Billing Reconciliation Automation",
     short: "Core vs Billing Reconciliation",
-    subtitle: "An automated, repeatable comparison of network usage against billing aggregates—with exceptions surfaced, not buried.",
+    subtitle: "An automated, repeatable comparison of network usage against billing aggregates—with every exception surfaced, never buried.",
     problem: "Comparing core-network usage with billing totals was manual, slow and hard to verify consistently.",
     category: "Automation",
-    year: "Ongoing", // ⚠ CONFIRM
+    year: "2024 — Present", // ⚠ CONFIRM
     role: "Designer & developer",
     status: "Anonymised",
     tools: ["Python", "SQL", "Excel automation", "ODBC"],
@@ -185,10 +283,10 @@ export const projects = [
     subtitle: "A repeatable reporting workflow that compares voice and data traffic across operational and billing sources.",
     problem: "Variances in voice and data traffic between sources were hard to spot and harder to explain over time.",
     category: "Reconciliation",
-    year: "Ongoing", // ⚠ CONFIRM
+    year: "2024 — Present", // ⚠ CONFIRM
     role: "Analyst & developer",
     status: "Anonymised",
-    tools: ["SQL", "Python", "Excel", "Data validation"],
+    tools: ["SQL", "Impala", "Python", "Excel"],
     featured: true,
     flow: ["Operational traffic", "Billing traffic", "Aggregate by service", "Variance & trend", "Report"],
     context:
@@ -214,10 +312,10 @@ export const projects = [
     slug: "sql-query-utility",
     title: "SQL Query Utility / Database Reporting Tool",
     short: "SQL Query Utility",
-    subtitle: "A small desktop utility for running parameterised queries against approved sources and exporting clean results.",
+    subtitle: "An elegant desktop utility for running parameterised queries against approved sources and exporting clean results.",
     problem: "Colleagues needed repeatable data pulls without editing raw SQL or handling connection details.",
     category: "Tooling",
-    year: "Ongoing", // ⚠ CONFIRM
+    year: "2024 — Present", // ⚠ CONFIRM
     role: "Developer",
     status: "Anonymised",
     tools: ["Python", "SQL", "ODBC", "PyInstaller"],
@@ -241,6 +339,39 @@ export const projects = [
       "A shareable utility that makes routine data pulls faster to request and consistent in format, while keeping query logic and access under control.",
     learned:
       "Small tools get adopted when they remove one annoying step well. Next I’d add a run history and simple logging.",
+  },
+  {
+    // ⚠ CONFIRM — written from the CV line about the Selenium project; check the details.
+    slug: "selenium-test-automation",
+    title: "Selenium Test Automation Framework",
+    short: "Selenium Test Automation",
+    subtitle: "A Java-based test automation project that replaces repetitive manual checks of internal software with reliable, repeatable test runs.",
+    problem: "Internal software updates were verified by hand, which was slow and easy to get inconsistent.",
+    category: "Automation",
+    year: "2023",
+    role: "Developer",
+    status: "Anonymised",
+    tools: ["Selenium", "Java", "Maven", "Java Swing"],
+    featured: false,
+    flow: ["Define test cases", "Selenium scripts", "Maven build", "Run suite", "Results report"],
+    context:
+      "During my IT Business Partnership traineeship at Ncell, internal applications were updated regularly, and each change needed to be checked before release.",
+    challenge:
+      "Manual regression checks consumed time and depended on whoever ran them, so the same issue could be caught one week and missed the next.",
+    approach:
+      "I built a test automation project in Java with Selenium, organised as a Maven build, with a simple Java Swing interface for running the suite.",
+    implementation: [
+      "Test cases written as Selenium WebDriver scripts in Java.",
+      "Project structured and built with Maven for repeatable dependency management.",
+      "A Java Swing front end to launch tests without touching code.",
+      "Clear pass/fail output to support quick follow-up with the development team.",
+    ],
+    validation:
+      "Each automated test was verified against the expected manual result before being added to the suite.",
+    outcome:
+      "A reusable automation project that made regression checks faster and more consistent for the team.",
+    learned:
+      "Automation earns trust when its results are easy to read. That lesson carried straight into my reconciliation work.",
   },
   {
     slug: "ecommerce-behaviour-analytics",
