@@ -29,7 +29,7 @@ export const site = {
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/himal-baskota-b4848421a" },
     { label: "Instagram", url: "https://www.instagram.com/himal_baskota/" },
-    // { label: "GitHub", url: "https://github.com/your-handle" },   // ⚠ add when ready
+    { label: "GitHub", url: "https://github.com/himalbaskota" },
   ],
 };
 
@@ -104,8 +104,8 @@ export const principles = [
 // Experience — reverse chronological.
 export const experience = [
   {
-    title: "Database Specialist",
-    org: "Ncell Pvt. Ltd. · via GForce System & Technologies",
+    title: "Database Specialist & Data Analyst",
+    org: "Ncell Pvt. Ltd.",
     place: "Kathmandu",
     period: "Sep 2024 — Present",
     current: true,
@@ -123,7 +123,7 @@ export const experience = [
   },
   {
     title: "Data Analyst",
-    org: "Ncell Pvt. Ltd. · via GForce System & Technologies",
+    org: "Ncell Pvt. Ltd.",
     place: "Kathmandu",
     period: "Nov 2023 — Dec 2023",
     current: false,
@@ -221,6 +221,7 @@ export const skills = [
   { group: "Programming", level: "Experienced", items: ["Python", "Java", "C", "C++", "PHP", "C# / .NET Framework", "Django"] },
   { group: "Frontend", level: "Experienced", items: ["HTML", "CSS", "JavaScript", "React JS"] },
   { group: "Analytics", level: "Experienced", items: ["Data visualisation", "Predictive analytics", "PySpark", "Jupyter Notebook", "Exploratory analysis"] },
+  { group: "Machine Learning & AI", level: "Experienced", items: ["TensorFlow / Keras", "scikit-learn", "Spark MLlib", "SMOTE balancing", "TF-IDF text classification", "R statistics"] },
   { group: "Tools & Version Control", level: "Experienced", items: ["Git", "GitHub", "Postman", "Visual Studio", "VS Code"] },
   { group: "Domain", level: "Experienced", items: ["Telecom operations", "Revenue assurance", "Fraud management", "Usage & billing data", "Business process modelling"] },
 ];
@@ -245,27 +246,27 @@ export const about = {
 // Projects — case studies. Never add internal names, schemas, customer data or unapproved metrics.
 export const projects = [
   {
-    slug: "telecom-reconciliation",
-    title: "Telecom Core vs Billing Reconciliation Automation",
-    short: "Core vs Billing Reconciliation",
-    subtitle: "An automated, repeatable comparison of network usage against billing aggregates—with every exception surfaced, never buried.",
-    problem: "Comparing core-network usage with billing totals was manual, slow and hard to verify consistently.",
+    slug: "revenue-reconciliation-automation",
+    title: "Revenue Reconciliation Automation",
+    short: "Revenue Reconciliation",
+    subtitle: "An automated, repeatable reconciliation across enterprise data sources—with every exception surfaced, never buried.",
+    problem: "Reconciling usage across systems was manual, slow and hard to verify consistently.",
     category: "Automation",
     year: "2024 — Present", // ⚠ CONFIRM
     role: "Designer & developer",
     status: "Anonymised",
     tools: ["Python", "SQL", "Excel automation", "ODBC"],
     featured: true,
-    flow: ["Core usage reports", "Billing aggregates", "Normalise & align", "Validate & compare", "Exception workbook"],
+    flow: ["Source A extract", "Source B extract", "Normalise & align", "Validate & compare", "Exception workbook"],
     context:
-      "In a telecom operator, the volume of usage recorded by the network should line up with what reaches billing. Revenue assurance teams compare the two regularly to detect leakage, configuration issues or processing gaps.",
+      "In a telecom operator, usage recorded in one system should line up with what is reflected in another. Revenue assurance teams compare them regularly to detect leakage, configuration issues or processing gaps.",
     challenge:
       "The comparison relied on manually exporting reports from different sources, aligning them by hand and eyeballing differences. It was time-consuming, sensitive to human error and difficult for a reviewer to retrace.",
     approach:
-      "I designed a workflow that collects the core usage reports and the billing aggregates, normalises them to a common structure and period, then applies explicit comparison rules. Each run produces a structured output workbook rather than an ad-hoc spreadsheet.",
+      "I designed a workflow that collects the extracts from each source, normalises them to a common structure and period, then applies explicit comparison rules. Each run produces a structured output workbook rather than an ad-hoc spreadsheet.",
     implementation: [
-      "Billing aggregates are pulled with parameterised SQL over an approved ODBC connection—no credentials in code.",
-      "Core-side reports are parsed and normalised with Python (dates, units, service categories).",
+      "Source data is pulled with parameterised SQL over an approved ODBC connection—no credentials in code.",
+      "Report files are parsed and normalised with Python (dates, units, service categories).",
       "Records are aligned on shared dimensions and compared using defined tolerance rules.",
       "Results are written to a formatted Excel workbook: summary, detailed comparison and an exception sheet.",
     ],
@@ -277,20 +278,20 @@ export const projects = [
       "Agreeing the exact definition of a ‘match’ with stakeholders up front saved more time than any optimisation. Next, I’d add automated run logs and trend tracking across periods.",
   },
   {
-    slug: "voice-data-reconciliation",
-    title: "Voice / Data Reconciliation Reporting",
-    short: "Voice & Data Reconciliation",
-    subtitle: "A repeatable reporting workflow that compares voice and data traffic across operational and billing sources.",
-    problem: "Variances in voice and data traffic between sources were hard to spot and harder to explain over time.",
+    slug: "usage-variance-reporting",
+    title: "Usage Variance Intelligence",
+    short: "Usage Variance Intelligence",
+    subtitle: "A repeatable reporting workflow that tracks how usage variances between systems move over time.",
+    problem: "Variances in usage between systems were hard to spot and harder to explain over time.",
     category: "Reconciliation",
     year: "2024 — Present", // ⚠ CONFIRM
     role: "Analyst & developer",
     status: "Anonymised",
     tools: ["SQL", "Impala", "Python", "Excel"],
     featured: true,
-    flow: ["Operational traffic", "Billing traffic", "Aggregate by service", "Variance & trend", "Report"],
+    flow: ["System A usage", "System B usage", "Aggregate by service", "Variance & trend", "Report"],
     context:
-      "Voice and data services generate traffic records in operational systems and, separately, in billing. Both views need to tell the same story, and movements over time need to be understood.",
+      "Usage is recorded independently in more than one system. Every view needs to tell the same story, and movements over time need to be understood.",
     challenge:
       "Each source had its own granularity and timing. Point-in-time comparisons missed gradual drift, and investigating a variance meant rebuilding the comparison from scratch.",
     approach:
@@ -304,7 +305,7 @@ export const projects = [
     validation:
       "Each run includes completeness checks per source and period. Results were spot-checked against known periods and source totals before the report was used.",
     outcome:
-      "A consistent voice/data reconciliation report that shows current variances alongside their trend, making it easier to prioritise what to investigate.",
+      "A consistent variance report that shows current variances alongside their trend, making it easier to prioritise what to investigate.",
     learned:
       "Trend context turns a list of differences into a story. A future version would add configurable thresholds per service.",
   },
@@ -377,13 +378,14 @@ export const projects = [
     slug: "ecommerce-behaviour-analytics",
     title: "E-commerce Behaviour Analytics",
     short: "E-commerce Behaviour Analytics",
-    subtitle: "An academic analytics project exploring customer behaviour and value with Spark and dashboards.",
+    subtitle: "An academic big-data project exploring customer behaviour and value with PySpark, Spark MLlib and Tableau.",
     problem: "Understanding which customer behaviours relate to value in a large public e-commerce dataset.",
     category: "Analytics",
-    year: "Academic", // ⚠ CONFIRM year
+    year: "2026",
+    repo: "https://github.com/himalbaskota/Big-Data-Management-and-Data-Visualization",
     role: "Analyst",
     status: "Public dataset",
-    tools: ["PySpark", "Spark MLlib", "Python", "Tableau"], // ⚠ CONFIRM exact stack
+    tools: ["PySpark", "Spark MLlib", "Python", "Tableau"],
     featured: false,
     flow: ["Public dataset", "Clean with PySpark", "Feature engineering", "MLlib models", "Tableau dashboard"],
     context:
@@ -395,7 +397,7 @@ export const projects = [
     implementation: [
       "Data cleaning and aggregation with PySpark DataFrames.",
       "Customer-level features such as activity frequency and purchase behaviour.",
-      "Exploratory modelling and segmentation with Spark MLlib.",
+      "K-Means segmentation, Random Forest classification and linear regression with Spark MLlib.",
       "Dashboards pairing each view with a one-line interpretation.",
     ],
     validation:
@@ -404,5 +406,102 @@ export const projects = [
       "A documented analysis and dashboard set communicating customer behaviour patterns from a public dataset.",
     learned:
       "Clear framing of the question mattered more than model complexity. I’d spend more time on feature documentation next time.",
+  },
+];
+
+// Personal, team and academic builds — shown on the Projects page (and CV).
+// type: "Solo" | "Team" | "Academic" | "Internship"
+export const builds = [
+  {
+    title: "Dirghayu Astro",
+    type: "Solo",
+    year: "2025",
+    featured: true,
+    text: "A refined learning platform for Vedic astrology—structured courses from fundamentals to advanced predictive techniques, plus personal consultations. Designed, built and deployed end-to-end on my own.",
+    tools: ["HTML", "CSS", "JavaScript", "Cloudflare Pages"],
+    live: "https://dirghayuastro.pages.dev",
+    repo: "https://github.com/himalbaskota/dirghayu-astro",
+  },
+  {
+    title: "SIMBOX Fraud Detection with Neural Networks",
+    type: "Academic",
+    year: "2026",
+    text: "A deep-learning model that flags SIMBOX (interconnect bypass) fraud from call-detail records—balancing rare fraud cases with SMOTE and training a regularised neural network with early stopping.",
+    tools: ["Python", "TensorFlow / Keras", "scikit-learn", "SMOTE"],
+    repo: "https://github.com/himalbaskota/SIMBOX-Detection-ANN-",
+  },
+  {
+    title: "Academic Publication Search Engine",
+    type: "Academic",
+    year: "2025",
+    text: "A vertical search engine that crawls research publications, builds an inverted index and serves ranked results through a lightweight web app.",
+    tools: ["Python", "Web crawling", "Indexing", "Information retrieval"],
+    repo: "https://github.com/himalbaskota/IR_Task_1",
+  },
+  {
+    title: "News Subject Classifier",
+    type: "Academic",
+    year: "2025",
+    text: "A text classifier that sorts BBC news into Politics, Business and Health using word and character TF-IDF features, comparing Naïve Bayes with Logistic Regression.",
+    tools: ["Python", "scikit-learn", "TF-IDF", "NLP"],
+    repo: "https://github.com/himalbaskota/IR_Task_2",
+  },
+  {
+    title: "Statistical Analysis in R",
+    type: "Academic",
+    year: "2025",
+    text: "A reproducible statistical analysis written in R Markdown, from raw data to a published HTML report.",
+    tools: ["R", "R Markdown", "Statistics"],
+    repo: "https://github.com/himalbaskota/StatisticsAssignment",
+  },
+  {
+    title: "Auctioneer — Online Auction Platform",
+    type: "Team",
+    year: "2021",
+    text: "A real-time online auction web app with live countdowns and bidding, built as a college team project.",
+    tools: ["React", "Firebase", "React Bootstrap"],
+    live: "https://auctioneer.vercel.app",
+    repo: "https://github.com/himalbaskota/auctioneer",
+  },
+  {
+    title: "Futsal Web Application",
+    type: "Team",
+    year: "2022",
+    text: "A futsal web application built with the Laravel framework as a college team project.",
+    tools: ["Laravel", "PHP"],
+    live: "https://futsal-lilac.vercel.app",
+    repo: "https://github.com/himalbaskota/Futsal",
+  },
+  {
+    title: "Hamro Dhobi — Laundry Management System",
+    type: "Team",
+    year: "2022",
+    text: "A laundry and dry-cleaning management system built with Django as a college team project.",
+    tools: ["Django", "Python", "SQLite"],
+    repo: "https://github.com/himalbaskota/Laundry-Management-System",
+  },
+  {
+    title: "Space Decorer",
+    type: "Solo",
+    year: "2023",
+    text: "A modern web front end built with Next.js and TypeScript.",
+    tools: ["Next.js", "TypeScript", "React"],
+    repo: "https://github.com/himalbaskota/Space-Decorer",
+  },
+  {
+    title: "Treeleaf Website Clone",
+    type: "Internship",
+    year: "2022",
+    text: "The qualification task for my Treeleaf internship—a faithful website rebuild in React JS and Bootstrap.",
+    tools: ["React JS", "Bootstrap"],
+    repo: "https://github.com/himalbaskota/Treeleaf_website_clone",
+  },
+  {
+    title: "React Practice Suite",
+    type: "Solo",
+    year: "2022",
+    text: "A set of React exercises—a Redux to-do app, a form-based CRUD app, a dynamic button component and a UI clone.",
+    tools: ["React", "Redux", "JavaScript"],
+    repo: "https://github.com/himalbaskota?tab=repositories",
   },
 ];

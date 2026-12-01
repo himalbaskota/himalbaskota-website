@@ -242,6 +242,35 @@ const facts = () => `<dl class="facts">${C.facts.map((f, i) => `<div class="fact
 
 const credList = (items) => `<ol class="creds">${items.map((e, i) => `<li class="creds__item spot reveal" style="--d:${(i % 3) * 70}ms"><span class="mono">${esc(e.period || e.year)}</span><h3>${esc(e.title)}</h3><p>${esc(e.org)}${e.place ? ` · ${esc(e.place)}` : ""}</p></li>`).join("")}</ol>`;
 
+const buildLinks = (b) => `<div class="bcard__links">${b.live ? `<a href="${b.live}" target="_blank" rel="noopener">Live site ${icon.ne}<span class="sr"> for ${esc(b.title)}</span></a>` : ""}${b.repo ? `<a href="${b.repo}" target="_blank" rel="noopener">${icon.GitHub}Code<span class="sr"> for ${esc(b.title)}</span></a>` : ""}</div>`;
+const buildCard = (b, i) => `
+<article class="bcard spot reveal" style="--d:${(i % 3) * 70}ms">
+  <div class="bcard__meta"><span class="badge badge--${b.type.toLowerCase()}">${esc(b.type)}</span><span class="mono">${esc(b.year)}</span></div>
+  <h3>${esc(b.title)}</h3>
+  <p>${esc(b.text)}</p>
+  <ul class="tags">${b.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  ${buildLinks(b)}
+</article>`;
+const spotlight = (b) => `
+<div class="spotlight reveal">
+  <div class="spotlight__copy">
+    <p class="eyebrow eyebrow--light">Recent solo project · ${esc(b.year)}</p>
+    <h3>${esc(b.title)}</h3>
+    <p>${esc(b.text)}</p>
+    <ul class="tags tags--light">${b.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <div class="spotlight__actions">
+      ${b.live ? `<a class="btn btn--light" href="${b.live}" target="_blank" rel="noopener">Visit the live site ${icon.ne}</a>` : ""}
+      ${b.repo ? `<a class="btn btn--ghost-light" href="${b.repo}" target="_blank" rel="noopener">${icon.GitHub}View the code</a>` : ""}
+    </div>
+  </div>
+  <div class="spotlight__vis" aria-hidden="true">
+    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>${esc((b.live || "").replace(/^https?:\/\//, ""))}</span></div>
+      <div class="browser__body"><div class="sky"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="browser__h"></div><div class="browser__l"></div><div class="browser__l s"></div><div class="browser__cta"></div></div>
+    </div>
+  </div>
+</div>`;
+const gh = site.social.find((s) => s.label === "GitHub");
+
 const ctaPanel = () => `
 <section class="section">
   <div class="wrap">
@@ -352,6 +381,7 @@ pages["/"] = page({
     <div class="pgrid">
       ${C.projects.filter((p) => p.featured).slice(0, 3).map(projectCard).join("")}
     </div>
+    ${C.builds.find((b) => b.featured) ? spotlight(C.builds.find((b) => b.featured)) : ""}
   </div>
 </section>
 
@@ -487,7 +517,7 @@ pages["/projects/"] = page({
   title: "Projects",
   description: `Case studies by ${site.name}: reconciliation automation, reporting workflows, SQL tooling and analytics.`,
   body: `
-${pageHero("Projects", "Proof of work, anonymised with care.", "Telecom work is presented without internal names, schemas, customer data or unpublished metrics. Each case study follows context → approach → validation → outcome.")}
+${pageHero("Projects", "Proof of work, crafted with care.", "Telecom work is presented without internal names, schemas, customer data or unpublished metrics. Each case study follows context → approach → validation → outcome.")}
 <section class="section section--flush">
   <div class="wrap">
     <div class="filters reveal" role="search">
@@ -505,6 +535,13 @@ ${pageHero("Projects", "Proof of work, anonymised with care.", "Telecom work is 
       ${C.projects.map((p, i) => `<div class="pwrap" data-cat="${esc(p.category)}" data-text="${esc((p.title + " " + p.tools.join(" ") + " " + p.problem).toLowerCase())}">${projectCard(p, i)}</div>`).join("")}
     </div>
     <p class="empty" data-empty hidden>No projects match that search. <button type="button" class="linkbtn" data-reset>Clear filters</button></p>
+  </div>
+</section>
+<section class="section section--tint" id="builds">
+  <div class="wrap">
+    ${sectionHead("Beyond the day job", "Solo, team & academic builds", gh ? `<a class="link-arrow" href="${gh.url}" target="_blank" rel="noopener">All repositories on GitHub ${icon.arrow}</a>` : "")}
+    ${C.builds.find((b) => b.featured) ? spotlight(C.builds.find((b) => b.featured)) : ""}
+    <div class="bgrid">${C.builds.filter((b) => !b.featured).map(buildCard).join("")}</div>
   </div>
 </section>
 ${ctaPanel()}`,
@@ -532,7 +569,7 @@ C.projects.forEach((p, i) => {
         <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
         <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
         <div><dt>Publication</dt><dd>${esc(p.status)}</dd></div>
-        <div class="glance__tools"><dt>Tools</dt><dd><ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></dd></div>
+        ${p.repo ? `<div><dt>Code</dt><dd><a href="${p.repo}" target="_blank" rel="noopener">GitHub ${icon.ne}</a></dd></div>` : ""}<div class="glance__tools"><dt>Tools</dt><dd><ul class="tags">${p.tools.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></dd></div>
       </dl>
     </div>
   </header>
@@ -627,7 +664,7 @@ pages["/cv/"] = page({
     <div class="cv">
       <header class="cv__head">
         <div><h1>${esc(site.name)}</h1><p>${esc(site.positioning)}</p></div>
-        <p class="cv__contact mono">${site.email}<br>${site.showPhone ? esc(site.phone) + "<br>" : ""}${site.social.map((s) => s.url.replace(/^https?:\/\/(www\.)?/, "")).join("<br>")}${site.showLocation ? `<br>${esc(site.location)}` : ""}</p>
+        <p class="cv__contact mono">${site.email}<br>${site.showPhone ? esc(site.phone) + "<br>" : ""}${site.social.filter((s) => s.label !== "Instagram").map((s) => s.url.replace(/^https?:\/\/(www\.)?/, "")).join("<br>")}${site.showLocation ? `<br>${esc(site.location)}` : ""}</p>
       </header>
       <section><h2>Profile</h2><p>${esc(C.about.intro)}</p></section>
       <section><h2>Experience</h2>
@@ -636,6 +673,7 @@ pages["/cv/"] = page({
       <section><h2>Selected projects</h2>
         ${C.projects.map((p) => `<div class="cv__item"><div class="cv__row"><h3>${esc(p.title)}</h3><span class="mono">${esc(p.tools.join(" · "))}</span></div><p>${esc(p.outcome)}</p></div>`).join("")}
       </section>
+      <section><h2>Personal, team &amp; academic projects</h2><ul>${C.builds.map((b) => `<li><strong>${esc(b.title)}</strong> (${esc(b.type)}, ${esc(b.year)}) — ${esc(b.tools.join(", "))}${b.live ? ` · ${b.live.replace(/^https?:\/\//, "")}` : ""}</li>`).join("")}</ul></section>
       <section><h2>Education</h2>
         ${C.education.map((e) => `<div class="cv__item"><div class="cv__row"><h3>${esc(e.title)}</h3><span class="mono">${esc(e.period)}</span></div><p class="cv__org">${esc(e.org)} · ${esc(e.place)}</p></div>`).join("")}
       </section>
