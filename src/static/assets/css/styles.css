@@ -683,3 +683,8 @@ h1, h2 { text-wrap: balance; }
 @media (max-width: 900px) { .spotlight { grid-template-columns: 1fr; } .browser { transform: none; } }
 @media (max-width: 720px) { .bgrid { grid-template-columns: 1fr; } .browser__body { height: 170px; } }
 @media (prefers-reduced-motion: reduce) { .sky span { animation: none; } .browser { transform: none; } }
+
+/* Four-item credential lists (education) sit on one row on wide screens */
+@media (min-width: 1081px) { .creds:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 721px) and (max-width: 1080px) { .creds:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
+.creds:has(> li:nth-child(4):last-child) > li:first-child { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), var(--shadow); }

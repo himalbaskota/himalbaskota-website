@@ -307,7 +307,7 @@ const personLd = {
       image: site.domain + site.portrait,
       sameAs: site.social.map((s) => s.url),
       ...(site.showLocation ? { address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" } } : {}),
-      alumniOf: { "@type": "CollegeOrUniversity", name: "National College of Computer Studies (Tribhuvan University)" },
+      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Coventry University (Softwarica College of IT & E-Commerce)" }, { "@type": "CollegeOrUniversity", name: "National College of Computer Studies (Tribhuvan University)" }],
       worksFor: { "@type": "Organization", name: "Ncell Pvt. Ltd." },
       knowsAbout: ["Cloudera Impala", "Hive", "Fraud management", "SQL", "Data reconciliation", "Revenue assurance", "Reporting automation", "Python", "Analytics"],
     },
@@ -497,7 +497,7 @@ ${pageHero("Experience", "A career forged in code, refined in data.", "From craf
 </section>
 <section class="section section--tint">
   <div class="wrap">
-    ${sectionHead("Education", "Academic foundation")}
+    ${sectionHead("Education", "From BIM to a Master’s in Data Science")}
     ${credList(C.education)}
   </div>
 </section>

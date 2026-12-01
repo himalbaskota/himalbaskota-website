@@ -44,7 +44,7 @@ export const hero = {
 export const facts = [
   { v: "2022", k: "Building in technology since" },
   { v: "5", k: "Roles across development, QA & data" },
-  { v: "BIM", k: "Tribhuvan University graduate" },
+  { v: "MSc", k: "Data Science & Computational Intelligence" },
   { v: "Hive · Impala", k: "Big-data SQL at enterprise scale" },
 ];
 
@@ -185,6 +185,12 @@ export const experience = [
 
 export const education = [
   {
+    title: "MSc Data Science and Computational Intelligence",
+    org: "Softwarica College of IT & E-Commerce · Coventry University, UK",
+    place: "Kathmandu",
+    period: "Completed 2026",
+  },
+  {
     title: "Bachelor of Information Management (BIM)",
     org: "National College of Computer Studies (NCCS) · Tribhuvan University",
     place: "Kathmandu",
@@ -232,6 +238,7 @@ export const about = {
   story: [
     "My journey began in software—crafting React interfaces at Treeleaf Technologies and building .NET solutions at Percoid IT Solutions. That engineering foundation still shapes how I approach data: as systems to be designed, tested and made reliable.",
     "At Ncell, I moved from IT Business Partnership—modelling business processes and engineering Selenium test automation—into data analysis, and then into my current role as Database Specialist, where I safeguard revenue assurance and fraud management through reconciliation, advanced SQL and automation.",
+    "Alongside my role I completed an MSc in Data Science and Computational Intelligence at Softwarica College, awarded by Coventry University—deepening my command of machine learning, big-data analytics and information retrieval, from neural-network fraud detection to Spark-scale customer analytics.",
     "Most of my work lives between systems that are supposed to agree—network records, mediation outputs and billing aggregates. When they don’t, I find out why, explain it with clarity and make sure the check runs flawlessly next time.",
   ],
   approach: [
@@ -378,7 +385,7 @@ export const projects = [
     slug: "ecommerce-behaviour-analytics",
     title: "E-commerce Behaviour Analytics",
     short: "E-commerce Behaviour Analytics",
-    subtitle: "An academic big-data project exploring customer behaviour and value with PySpark, Spark MLlib and Tableau.",
+    subtitle: "An MSc big-data project exploring customer behaviour and value with PySpark, Spark MLlib and Tableau.",
     problem: "Understanding which customer behaviours relate to value in a large public e-commerce dataset.",
     category: "Analytics",
     year: "2026",
@@ -426,7 +433,7 @@ export const builds = [
     title: "SIMBOX Fraud Detection with Neural Networks",
     type: "Academic",
     year: "2026",
-    text: "A deep-learning model that flags SIMBOX (interconnect bypass) fraud from call-detail records—balancing rare fraud cases with SMOTE and training a regularised neural network with early stopping.",
+    text: "MSc project: a deep-learning model that flags SIMBOX (interconnect bypass) fraud from call-detail records—balancing rare fraud cases with SMOTE and training a regularised neural network with early stopping.",
     tools: ["Python", "TensorFlow / Keras", "scikit-learn", "SMOTE"],
     repo: "https://github.com/himalbaskota/SIMBOX-Detection-ANN-",
   },
@@ -434,7 +441,7 @@ export const builds = [
     title: "Academic Publication Search Engine",
     type: "Academic",
     year: "2025",
-    text: "A vertical search engine that crawls research publications, builds an inverted index and serves ranked results through a lightweight web app.",
+    text: "MSc project: a vertical search engine that crawls research publications, builds an inverted index and serves ranked results through a lightweight web app.",
     tools: ["Python", "Web crawling", "Indexing", "Information retrieval"],
     repo: "https://github.com/himalbaskota/IR_Task_1",
   },
@@ -442,7 +449,7 @@ export const builds = [
     title: "News Subject Classifier",
     type: "Academic",
     year: "2025",
-    text: "A text classifier that sorts BBC news into Politics, Business and Health using word and character TF-IDF features, comparing Naïve Bayes with Logistic Regression.",
+    text: "MSc project: a text classifier that sorts BBC news into Politics, Business and Health using word and character TF-IDF features, comparing Naïve Bayes with Logistic Regression.",
     tools: ["Python", "scikit-learn", "TF-IDF", "NLP"],
     repo: "https://github.com/himalbaskota/IR_Task_2",
   },
@@ -450,7 +457,7 @@ export const builds = [
     title: "Statistical Analysis in R",
     type: "Academic",
     year: "2025",
-    text: "A reproducible statistical analysis written in R Markdown, from raw data to a published HTML report.",
+    text: "MSc project: a reproducible statistical analysis written in R Markdown, from raw data to a published HTML report.",
     tools: ["R", "R Markdown", "Statistics"],
     repo: "https://github.com/himalbaskota/StatisticsAssignment",
   },
